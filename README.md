@@ -8,7 +8,7 @@ Sagasu（サガス：日本語で「探す」）は、PDF・Word・Excel・Power
 
 [English](#english)
 
-![Sagasu の検索画面：Word・Excel・PDF などから「予算」または「見積」を含む行を一度に検索した結果](docs/screenshot.png)
+![Sagasu の検索画面：Word・Excel・PDF などから「予算」または「見積」を含む行を一度に検索した結果](docs/images/ja-results.png)
 
 ## 2 回目からは約 20 倍速い「高速キャッシュ」
 
@@ -25,6 +25,8 @@ Sagasu は読み取った文字をパソコン内に保存しておき、**内�
 - 保存先はパソコン内だけで、上限（約 200 MB）を超えると古いものから自動で削除します。「ツール」→「オプション」で無効にしたり、いつでも削除したりできます。
 
 ※ 当社環境での測定例です（同時実行数 8）。速さはパソコンや文書によって変わります。
+
+![高速キャッシュ：読み取った文字を保存し、内容が変わっていない文書は読み取りを省いて約 20 倍速く検索](docs/images/ja-cache.png)
 
 ## 入手方法
 
@@ -105,6 +107,10 @@ xdoc2txt は同梱していません。[公式サイト](https://ebstudio.info/h
 
 ## 検索オプション
 
+| ワイルドカードでファイル名を絞り込み | 正規表現にも対応 |
+|---|---|
+| ![ファイル名の指定：*.docx;*.xlsx のようにワイルドカードで検索対象を絞り込み](docs/images/ja-filename.png) | ![正規表現：OR 検索や全角・半角、大文字・小文字を無視した検索](docs/images/ja-regex.png) |
+
 | オプション | 内容 |
 |---|---|
 | 正規表現 | 検索テキストを正規表現として扱います。オフの場合は入力した文字列そのものを検索します。 |
@@ -146,6 +152,8 @@ xdoc2txt は同梱していません。[公式サイト](https://ebstudio.info/h
 
 Sagasu ("search" in Japanese) is a free full-text search (grep) tool for Windows. It finds text inside PDF, Word, Excel and PowerPoint files across entire folders, supports regular expressions and case-insensitive search, and works entirely offline on your PC.
 
+![Sagasu: search inside PDF, Word, Excel and PowerPoint files across folders, with matching lines highlighted](docs/images/en-results.png)
+
 ### Fast cache: repeat searches about 20x faster
 
 Most of the time spent searching PDF and Office files goes into extracting their text. Sagasu keeps the extracted text on your PC and skips files that have not changed, so searching the same folders again is almost instant, even after restarting the app.
@@ -155,6 +163,8 @@ Most of the time spent searching PDF and Office files goes into extracting their
 | 221 files, mostly PDF (about 800 MB in total) | about 7 s | **about 0.3 s** |
 
 Measured on our test PC with 8 parallel workers. Actual speed depends on your PC and documents. Changed files are re-read automatically, and the cache can be turned off or cleared in Tools > Options.
+
+![Fast cache: repeat searches about 20x faster](docs/images/en-cache.png)
 
 ### Get Sagasu
 
