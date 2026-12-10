@@ -1,13 +1,30 @@
-# Sagasu（Windows デスクトップ版）
+# Sagasu：PDF・Word・Excel の中身をまとめて検索する Windows 用 全文検索（GREP）ツール
 
-Sagasu（サガス：日本語で「探す」）は、PDF・Word・Excel・PowerPoint などの文書の中身を、フォルダーごとまとめて検索できる GREP 検索ツールです。
-「あの資料、どのファイルに書いてあったっけ？」というときに、Office 文書や PDF の中身まで一度に検索できます。
+Sagasu（サガス：日本語で「探す」）は、PDF・Word・Excel・PowerPoint などの文書の中身を、フォルダーごとまとめて検索できる無料の全文検索（GREP）ツールです。
+「あの資料、どのファイルに書いてあったっけ？」というときに、ファイル名ではなく **ファイルの中身** から探し出せます。
+一度読み取った文書はキャッシュに保存するので、**2 回目からの検索は約 20 倍速く**なります。
 
-開発: Keyaki Software　／　バージョン: 3.3.0
+開発: Keyaki Software　／　バージョン: 3.3.0　／　対応 OS: Windows 10 / 11
 
 [English](#english)
 
-![Sagasu の検索画面](docs/screenshot.png)
+![Sagasu の検索画面：Word・Excel・PDF などから「予算」または「見積」を含む行を一度に検索した結果](docs/screenshot.png)
+
+## 2 回目からは約 20 倍速い「高速キャッシュ」
+
+PDF や Office 文書の検索で時間がかかるのは、検索そのものより「文書から文字を読み取る」処理です。
+Sagasu は読み取った文字をパソコン内に保存しておき、**内容が変わっていない文書は読み取りを省いて**検索します。
+同じフォルダーを何度も検索するときや、検索する言葉を変えて探し直すときに、待ち時間がほとんどなくなります。
+
+| | 1 回目 | 2 回目以降 |
+|---|---|---|
+| PDF など 221 ファイル（合計約 800 MB）の検索 | 約 7 秒 | **約 0.3 秒** |
+
+- アプリを終了しても保存されたままなので、次に起動したときも速いまま検索できます。
+- ファイルを更新すると、そのファイルだけ自動で読み取り直します（更新日時とサイズで判断）。
+- 保存先はパソコン内だけで、上限（約 200 MB）を超えると古いものから自動で削除します。「ツール」→「オプション」で無効にしたり、いつでも削除したりできます。
+
+※ 当社環境での測定例です（同時実行数 8）。速さはパソコンや文書によって変わります。
 
 ## 入手方法
 
@@ -49,7 +66,7 @@ Sagasu（サガス：日本語で「探す」）は、PDF・Word・Excel・Power
 - Excel はセル単位で検索するので、表の中の文字も正確に見つかります
 - ヒットしたファイルの一覧と一致した行を並べて表示。ダブルクリックでファイルを開けます
 - 結果はテキスト、タブ区切り、CSV でクリップボードにコピーでき、表計算ソフトにそのまま貼り付けられます
-- 一度読み取ったファイルの内容を保存しておく「高速キャッシュ」で、2 回目以降の検索がさらに速くなります
+- 一度読み取った文書の内容を保存しておく「高速キャッシュ」で、2 回目からの検索は約 20 倍速く（[上記](#2-回目からは約-20-倍速い高速キャッシュ)）
 - 複数のファイルを同時に処理して、大量の文書もすばやく検索
 - 日本語と英語に対応（「ツール」→「オプション」で切り替え）
 
@@ -125,7 +142,17 @@ xdoc2txt は同梱していません。[公式サイト](https://ebstudio.info/h
 
 ## English
 
-Sagasu ("search" in Japanese) finds text inside PDF, Word, Excel and PowerPoint files across entire folders. It supports regular expressions and case-insensitive search, and works entirely offline on your PC.
+Sagasu ("search" in Japanese) is a free full-text search (grep) tool for Windows. It finds text inside PDF, Word, Excel and PowerPoint files across entire folders, supports regular expressions and case-insensitive search, and works entirely offline on your PC.
+
+### Fast cache: repeat searches about 20x faster
+
+Most of the time spent searching PDF and Office files goes into extracting their text. Sagasu keeps the extracted text on your PC and skips files that have not changed, so searching the same folders again is almost instant, even after restarting the app.
+
+| | First search | Repeat searches |
+|---|---|---|
+| 221 files, mostly PDF (about 800 MB in total) | about 7 s | **about 0.3 s** |
+
+Measured on our test PC with 8 parallel workers. Actual speed depends on your PC and documents. Changed files are re-read automatically, and the cache can be turned off or cleared in Tools > Options.
 
 ### Get Sagasu
 
